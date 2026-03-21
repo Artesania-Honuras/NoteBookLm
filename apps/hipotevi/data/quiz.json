@@ -1,0 +1,32 @@
+[
+    {
+        "question": "¿Cuál es el ratio de endeudamiento (DTI) máximo recomendado?",
+        "options": ["30-35%", "50%", "15%", "60%"],
+        "answer": 0,
+        "tip": "El banco rechazará tu hipoteca si tus deudas superan el 35% de tus ingresos netos."
+    },
+    {
+        "question": "¿Cuánto ahorro TOTAL se recomienda tener (Entrada + Gastos)?",
+        "options": ["20%", "12%", "32-35%", "10%"],
+        "answer": 2,
+        "tip": "Necesitas un 20% para la entrada y un 10-12% para impuestos y gastos legales."
+    },
+    {
+        "question": "¿Qué estrategia de interés es la recomendada para 2025-2027?",
+        "options": ["Variable pura", "Fija a 30 años", "Mixta (3 años fijo)", "No pedir hipoteca"],
+        "answer": 2,
+        "tip": "La mixta te protege hoy y te permite cambiar de banco (subrogar) cuando los tipos bajen más."
+    },
+    {
+        "question": "¿Qué documento es vital revisar 10 días antes de firmar?",
+        "options": ["DNI", "FEIN", "Nota Simple", "Recibo del IBI"],
+        "answer": 1,
+        "tip": "La FEIN contiene todas las condiciones vinculantes; tienes 10 días de reflexión obligatoria."
+    },
+    {
+        "question": "¿A quién debe pertenecer la tasación para ser blindada?",
+        "options": ["Al banco", "A ti (homologada BdE)", "A la inmobiliaria", "A un amigo arquitecto"],
+        "answer": 1,
+        "tip": "Si tú eres el dueño de la tasación homologada, el banco no puede imponerte la suya ni su valoración."
+    }
+]

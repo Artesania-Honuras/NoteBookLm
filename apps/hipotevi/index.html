@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; font-src https://fonts.gstatic.com;">
+    <title>HipoTevi | Tu Estrategia Hipotecaria Ganadora 2025</title>
+    <link rel="stylesheet" href="./assets/css/index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="dark-mode">
+    <div class="glass-bg"></div>
+
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🏦</span>
+            <span class="logo-text">Hipo<span class="accent">Tevi</span></span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#solvency" class="active">Solvencia</a></li>
+                <li><a href="#simulator">Simulador</a></li>
+                <li><a href="#strategy">Estrategia</a></li>
+                <li><a href="#roadmap">Hoja de Ruta</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <aside class="sidebar">
+            <div class="user-profile">
+                <div class="avatar">👤</div>
+                <div class="user-info">
+                    <p class="user-label">Candidato Hipotecario</p>
+                    <h3 id="display-name">Tu Perfil</h3>
+                </div>
+            </div>
+            <div class="quick-stats">
+                <div class="stat-card">
+                    <span class="stat-icon">📈</span>
+                    <div class="stat-data">
+                        <p class="stat-label">Euríbor Proyectado</p>
+                        <p class="stat-value">2.35%</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🛡️</span>
+                    <div class="stat-data">
+                        <p class="stat-label">Estado Blindaje</p>
+                        <p class="stat-value success" id="blind-status">Óptimo</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="tips-section">
+                <h4>Investigación Profunda 🔍</h4>
+                <div class="tip-card" id="dynamic-tip">
+                    "El momento óptimo: Firma una hipoteca mixta (3 años fijo) para tener ventana de subrogación en 2027."
+                </div>
+            </section>
+        </aside>
+
+        <section class="content-area">
+            <div class="grid-layout">
+                <!-- Solvency Area -->
+                <div class="card glass" id="solvency">
+                    <div class="card-header">
+                        <h2>Analizador de Solvencia (DTI)</h2>
+                        <span class="badge">Crítico</span>
+                    </div>
+                    <div class="inputs">
+                        <div class="input-group">
+                            <label>Ingresos Netos Mensuales (€)</label>
+                            <input type="number" id="income" value="3000" oninput="updateSolvency()">
+                        </div>
+                        <div class="input-group">
+                            <label>Otras Deudas (Coche, Préstamos) (€)</label>
+                            <input type="number" id="debts" value="150" oninput="updateSolvency()">
+                        </div>
+                    </div>
+                    <div class="solvency-chart-container">
+                        <canvas id="solvencyChart"></canvas>
+                    </div>
+                    <div class="solvency-result">
+                        <p>Ratio DTI: <span id="dti-ratio">5%</span></p>
+                        <p class="status-msg" id="dti-msg">¡Solvencia Impecable! Eres el cliente que los bancos aman.</p>
+                    </div>
+                </div>
+
+                <!-- Savings Simulator -->
+                <div class="card glass" id="simulator">
+                    <div class="card-header">
+                        <h2>Personalizar Cuota y Ahorro</h2>
+                        <span class="badge secondary">Interactiva</span>
+                    </div>
+                    <div class="inputs-grid">
+                        <div class="input-group">
+                            <label>Precio de la Vivienda (€)</label>
+                            <input type="number" id="house-price" value="250000" oninput="updateSavings()">
+                        </div>
+                        <div class="input-group">
+                            <label>Plazo Hipoteca (Años)</label>
+                            <input type="number" id="loan-term" value="30" min="10" max="40" oninput="updateSavings()">
+                        </div>
+                        <div class="input-group">
+                            <label>Tipo Interés Esperado (%)</label>
+                            <input type="number" id="loan-rate" value="2.5" step="0.1" oninput="updateSavings()">
+                        </div>
+                    </div>
+                    <div class="savings-breakdown">
+                        <div class="breakdown-item">
+                            <p class="item-label">Entrada (20%)</p>
+                            <p class="item-value" id="val-entry">50.000 €</p>
+                        </div>
+                        <div class="breakdown-item">
+                            <p class="item-label">Gastos/Impuestos (12%)</p>
+                            <p class="item-value" id="val-expenses">30.000 €</p>
+                        </div>
+                        <div class="breakdown-divider"></div>
+                        <div class="breakdown-item total">
+                            <p class="item-label">Ahorro Necesario</p>
+                            <p class="item-value" id="val-total">80.000 €</p>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="savings-progress" style="width: 100%;"></div>
+                    </div>
+                </div>
+
+                <!-- Strategy Graph -->
+                <div class="card glass wide" id="strategy">
+                    <div class="card-header">
+                        <h2>Comparativa: Interés 2025-2026</h2>
+                        <div class="strategy-selector">
+                            <button onclick="setStrategy('mixed')" class="btn-sm active">Mixta (Ganadora)</button>
+                            <button onclick="setStrategy('fixed')" class="btn-sm">Fija Tradicional</button>
+                        </div>
+                    </div>
+                    <div class="chart-container-large">
+                        <canvas id="strategyChart"></canvas>
+                    </div>
+                    <p class="footer-note">Basado en proyecciones del BCE y estabilización del Euríbor.</p>
+                </div>
+
+                <!-- Mortgage Data Table -->
+                <div class="card glass full-width" id="data-table">
+                    <div class="card-header">
+                        <h2>Cuadro de Simulación Hipotecaria (Técnico)</h2>
+                        <button class="btn-sm secondary" onclick="window.print()">Exportar PDF</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="premium-table">
+                            <thead>
+                                <tr>
+                                    <th>Concepto</th>
+                                    <th>Valor Estimado</th>
+                                    <th>Nota de Blindaje</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Precio de Adquisición</td>
+                                    <td id="td-price">250.000 €</td>
+                                    <td>Valor de mercado proyectado.</td>
+                                </tr>
+                                <tr>
+                                    <td>Aportación Propia (Entrada 20%)</td>
+                                    <td id="td-entry">50.000 €</td>
+                                    <td class="success">Ahorro necesario para perfil óptimo.</td>
+                                </tr>
+                                <tr>
+                                    <td>Gastos de Operación (12%)</td>
+                                    <td id="td-expenses">30.000 €</td>
+                                    <td>Incluye ITP/IVA, Notaría y Registro.</td>
+                                </tr>
+                                <tr>
+                                    <td>Importe del Préstamo (LTV 80%)</td>
+                                    <td id="td-loan" class="accent">200.000 €</td>
+                                    <td>Máximo financiable recomendado.</td>
+                                </tr>
+                                <tr class="highlight">
+                                    <td>Cuota Mensual (30 años)</td>
+                                    <td id="td-quota">792,02 €</td>
+                                    <td>Tipo interés proyectado (2.5%).</td>
+                                </tr>
+                                <tr>
+                                    <td>Intereses Totales (Vida del préstamo)</td>
+                                    <td id="td-interests">85.127 €</td>
+                                    <td>Costo de la deuda en escenario Mixta.</td>
+                                </tr>
+                                <tr>
+                                    <td>Ratio DTI Solvencia</td>
+                                    <td id="td-dti">5,0 %</td>
+                                    <td id="td-dti-status" class="success">Aprobado</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Interactive Mind Map Conceptual -->
+                <div class="card glass wide" id="mindmap-visual">
+                    <div class="card-header">
+                        <h2>Mapa Conceptual de Supervivencia 2025-2026</h2>
+                        <span class="badge secondary">Estratégico</span>
+                    </div>
+                    <div class="mindmap-container">
+                        <div class="mm-node root">Estrategia Ganadora</div>
+                        <div class="mm-grid">
+                            <div class="mm-column">
+                                <div class="mm-node">
+                                    <h3>Ahorro (32%)</h3>
+                                    <p>20% Entrada + 12% Gastos</p>
+                                </div>
+                                <div class="mm-node">
+                                    <h3>Solvencia</h3>
+                                    <p>DTI < 30% | Sin deudas</p>
+                                </div>
+                            </div>
+                            <div class="mm-column">
+                                <div class="mm-node highlight">
+                                    <h3>Interés</h3>
+                                    <p>Mixta a 3 años (Fijo)</p>
+                                </div>
+                                <div class="mm-node highlight">
+                                    <h3>Objetivo 2027</h3>
+                                    <p>Subrogación a tipo variable/bajo</p>
+                                </div>
+                            </div>
+                            <div class="mm-column">
+                                <div class="mm-node accent">
+                                    <h3>Blindaje Legal</h3>
+                                    <p>Tasación BdE | FEIN</p>
+                                </div>
+                                <div class="mm-node accent">
+                                    <h3>Seguridad</h3>
+                                    <p>Nota Simple | 10 días reflexión</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Quiz -->
+                <div class="card glass full-width" id="quiz-app">
+                    <div class="card-header">
+                        <h2>Desafío Hipotecario: Test de Nivel</h2>
+                        <div id="quiz-score-badge" class="badge">Nivel: Iniciado</div>
+                    </div>
+                    <div class="quiz-container">
+                        <div id="quiz-box">
+                            <h3 id="question-text">¿Cuál es el ratio de endeudamiento (DTI) máximo recomendado por el Banco de España?</h3>
+                            <div class="options-grid" id="options-container">
+                                <!-- Options loaded by JS -->
+                            </div>
+                        </div>
+                        <div class="quiz-footer">
+                            <p id="quiz-progress">Pregunta 1 de 5</p>
+                            <div id="quiz-feedback" class="feedback-msg"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Roadmap -->
+                <div class="card glass full-width" id="roadmap">
+                    <div class="card-header">
+                        <h2>Tu Hoja de Ruta al ÉXITO 🏁</h2>
+                    </div>
+                    <div class="roadmap-grid">
+                        <div class="step completed">
+                            <div class="step-num">1</div>
+                            <div class="step-content">
+                                <h3>Ahorro y Solvencia</h3>
+                                <p>Minimiza deudas y ahorra el 32% del valor objetivo.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">2</div>
+                            <div class="step-content">
+                                <h3>Pre-Aprobación</h3>
+                                <p>Compara ofertas FEIN y solicita avales ICO si tienes <35 años.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">3</div>
+                            <div class="step-content">
+                                <h3>Tasación Blindada</h3>
+                                <p>Contrata tasadora propia homologada por el BdE.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-num">4</div>
+                            <div class="step-content">
+                                <h3>Firma y Entrega</h3>
+                                <p>10 días de reflexión tras FEIN. Notaría y Llaves.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>HipoTevi 2025 | Diseñado con Inteligencia Profunda para tu Futuro.</p>
+    </footer>
+
+    <script src="./assets/js/index.js"></script>
+</body>
+</html>

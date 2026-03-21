@@ -1,0 +1,42 @@
+# EditorConfig - Configuración de formato consistente
+# https://editorconfig.org
+
+root = true
+
+# Configuración global
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Archivos HTML
+[*.html]
+indent_size = 4
+
+# Archivos CSS
+[*.css]
+indent_size = 4
+
+# Archivos JavaScript
+[*.js]
+indent_size = 4
+
+# Archivos JSON
+[*.json]
+indent_size = 2
+
+# Archivos Markdown
+[*.md]
+indent_size = 2
+trim_trailing_whitespace = false
+
+# Archivos YAML
+[*.{yml,yaml}]
+indent_size = 2
+
+# Makefiles (requieren tabs)
+[Makefile]
+indent_style = tab
